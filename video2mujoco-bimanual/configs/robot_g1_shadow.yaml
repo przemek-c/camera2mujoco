@@ -1,0 +1,4 @@
+robot:
+  name: "unitree_g1_dual_shadow_e3m5"
+  mjcf_path: "assets/robots/g1_dual_shadow.xml"
+  base_height: 0.75

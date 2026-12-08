@@ -1,0 +1,16 @@
+<mujoco model="primitive_cup">
+  <worldbody>
+    <body name="cup" pos="0.35 0.0 0.80">
+      <freejoint name="cup_joint"/>
+      <geom type="cylinder" size="0.038 0.004" pos="0 0 0.004" rgba="0.2 0.6 0.9 1" mass="0.05"/>
+      <geom type="capsule" fromto="0.036 0 0.006 0.040 0 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="0.025 0.025 0.006 0.028 0.028 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="0 0.036 0.006 0 0.040 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="-0.025 0.025 0.006 -0.028 0.028 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="-0.036 0 0.006 -0.040 0 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="-0.025 -0.025 0.006 -0.028 -0.028 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="0 -0.036 0.006 0 -0.040 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+      <geom type="capsule" fromto="0.025 -0.025 0.006 0.028 -0.028 0.095" size="0.004" rgba="0.2 0.6 0.9 1" mass="0.01"/>
+    </body>
+  </worldbody>
+</mujoco>

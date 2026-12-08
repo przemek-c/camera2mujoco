@@ -1,0 +1,18 @@
+[project]
+name = "video2mujoco-bimanual"
+version = "0.1.0"
+description = "Convert bimanual manipulation videos into MuJoCo training datasets for Unitree G1 + Shadow E3M5."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco>=3.1.0",
+    "numpy>=1.26.0",
+    "opencv-python>=4.9.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+retargeting = [
+    "mink",
+    "dex-retargeting",
+]

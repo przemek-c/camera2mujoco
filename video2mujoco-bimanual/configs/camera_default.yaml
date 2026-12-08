@@ -1,0 +1,4 @@
+camera:
+  target_fps: 30
+  aruco_dict: "DICT_4X4_50"
+  aruco_marker_size_m: 0.05
