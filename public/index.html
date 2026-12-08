@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>camera2mujoco</title>
+    <meta
+      name="description"
+      content="camera2mujoco repository imported from GitHub (przemek-c/camera2mujoco)."
+    />
+    <meta property="og:title" content="camera2mujoco" />
+    <meta
+      property="og:description"
+      content="camera2mujoco repository imported from GitHub (przemek-c/camera2mujoco)."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 2rem 1.25rem;
+        line-height: 1.6;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f172a;
+          color: #e2e8f0;
+        }
+        .card {
+          background: #1e293b;
+          border-color: #334155;
+        }
+        pre {
+          background: #0b1120;
+          border-color: #334155;
+        }
+        .muted {
+          color: #94a3b8;
+        }
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+      h1 {
+        margin: 0 0 0.35rem;
+        font-size: 1.75rem;
+      }
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      .muted {
+        color: #475569;
+        margin: 0 0 1rem;
+        font-size: 0.95rem;
+      }
+      pre {
+        margin: 0;
+        padding: 1rem;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 360px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>camera2mujoco</h1>
+        <p class="muted">
+          Imported from GitHub repository <strong>przemek-c/camera2mujoco</strong>.
+          This repository currently contains only <code>README.md</code> and
+          <code>LICENSE</code> (Apache License 2.0) with no application source files.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>README.md</h2>
+        <pre id="readme">Loading README.md...</pre>
+      </section>
+
+      <section class="card">
+        <h2>LICENSE</h2>
+        <pre id="license">Loading LICENSE...</pre>
+      </section>
+    </main>
+
+    <script>
+      async function loadFile(path, elementId) {
+        const el = document.getElementById(elementId);
+        try {
+          const res = await fetch(path);
+          if (!res.ok) throw new Error('Failed to load ' + path);
+          el.textContent = await res.text();
+        } catch (err) {
+          el.textContent = 'Unable to load ' + path;
+        }
+      }
+      loadFile('/README.md', 'readme');
+      loadFile('/LICENSE', 'license');
+    </script>
+  </body>
+</html>
