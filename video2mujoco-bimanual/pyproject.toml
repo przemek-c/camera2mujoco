@@ -16,3 +16,8 @@ retargeting = [
     "mink",
     "dex-retargeting",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+

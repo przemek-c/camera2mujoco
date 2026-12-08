@@ -14,23 +14,23 @@ mkdir -p assets/robots/unitree_g1_arms
 mkdir -p assets/robots/shadow_hand_e3m5
 mkdir -p assets/objects
 mkdir -p assets/scenes
-mkdir -p src/01_ingest
-mkdir -p src/02_perception
-mkdir -p src/03_retargeting
-mkdir -p src/04_sim_builder
-mkdir -p src/05_physics_opt
-mkdir -p src/06_data_export
+mkdir -p src/s01_ingest
+mkdir -p src/s02_perception
+mkdir -p src/s03_retargeting
+mkdir -p src/s04_sim_builder
+mkdir -p src/s05_physics_opt
+mkdir -p src/s06_data_export
 mkdir -p scripts
 mkdir -p workspace
 
 # Add __init__.py files so src modules are importable
 touch src/__init__.py
-touch src/01_ingest/__init__.py
-touch src/02_perception/__init__.py
-touch src/03_retargeting/__init__.py
-touch src/04_sim_builder/__init__.py
-touch src/05_physics_opt/__init__.py
-touch src/06_data_export/__init__.py
+touch src/s01_ingest/__init__.py
+touch src/s02_perception/__init__.py
+touch src/s03_retargeting/__init__.py
+touch src/s04_sim_builder/__init__.py
+touch src/s05_physics_opt/__init__.py
+touch src/s06_data_export/__init__.py
 
 # Keep empty directories tracked in Git
 touch workspace/.gitkeep
@@ -80,6 +80,10 @@ retargeting = [
     "mink",
     "dex-retargeting",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
 EOF
 
 # Create README.md
@@ -105,7 +109,7 @@ cat << 'EOF' > ROADMAP.md
   - Download `unitree_g1` and `shadow_hand` (E3M5) from `mujoco_menagerie`.
   - Weld left and right Shadow E3M5 hands onto the Unitree G1 wrist links (freezing the G1 pelvis/legs to a fixed stand for fast tabletop computation).
   - Create `cup.xml` using primitive MuJoCo geoms (`cylinder`/`capsule` ring) for stable, fast contact physics.
-  - Write `04_sim_builder` to programmatically inject object coordinates `(x, y, z)` into `tabletop_sandbox.xml`.
+  - Write `src.s04_sim_builder` to programmatically inject object coordinates `(x, y, z)` into `tabletop_sandbox.xml`.
 
 ## Phase 2: Architecture & Video Ingestion
 - [ ] **Point 1: Define Scope and Target Hardware**
@@ -113,7 +117,7 @@ cat << 'EOF' > ROADMAP.md
 - [ ] **Point 2: Design Modular Pipeline Architecture**
   - Implement standardized stage-gated I/O in `workspace/<task_id>/` (`frames/`, `scene.json`, `motion.npz`, `env.xml`, `dataset.hdf5`).
 - [ ] **Point 3: Set Up Video Ingestion & Preprocessing (OpenCV)**
-  - Build `01_ingest` using `cv2` to resample videos to 30 FPS, undistort frames, detect the table coordinate origin via `cv2.aruco`, and trim idle start/end frames.
+  - Build `src.s01_ingest` using `cv2` to resample videos to 30 FPS, undistort frames, detect the table coordinate origin via `cv2.aruco`, and trim idle start/end frames.
 
 ## Phase 3: Vision & Motion Retargeting
 - [ ] **Point 4: Extract 3D Scene Geometry & Object Tracking**
@@ -170,7 +174,7 @@ EOF
 
 # Create starter scripts
 touch scripts/run_sandbox.py
-touch src/04_sim_builder/build_robot.py
+touch src/s04_sim_builder/build_robot.py
 
 # Initialize Git repository
 git init -q
